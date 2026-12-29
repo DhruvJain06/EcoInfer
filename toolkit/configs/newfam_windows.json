@@ -1,0 +1,64 @@
+{
+ "_comment": "Revision: two model families never seen by the predictor (SmolLM2, Phi-3), same sweep as the main study, 3 repeats (~2.5 h).",
+ "llama_bench": "llama/llama-bench.exe",
+ "prefill_tokens": [
+  512
+ ],
+ "decode_tokens": [
+  128
+ ],
+ "core_sets": [
+  "P",
+  "P1T",
+  "E",
+  "PE",
+  "default"
+ ],
+ "threads": {
+  "P": [
+   4
+  ],
+  "P1T": [
+   2
+  ],
+  "E": [
+   4,
+   8
+  ],
+  "PE": [
+   12
+  ]
+ },
+ "default_threads": [
+  4,
+  12
+ ],
+ "bench_reps": "auto",
+ "min_test_time_s": 10,
+ "cooldown_s": 20,
+ "cooldown_temp_C": 60,
+ "cooldown_max_s": 180,
+ "idle_s": 10,
+ "sample_period_s": 0.25,
+ "seed": 2027,
+ "models": [
+  {
+   "name": "smollm2-1.7b",
+   "path": "models/smollm2-1.7b-Q4_K_M.gguf",
+   "params_b": 1.7,
+   "quant": "Q4_K_M"
+  },
+  {
+   "name": "phi3-mini",
+   "path": "models/phi3-mini-Q4_K_M.gguf",
+   "params_b": 3.8,
+   "quant": "Q4_K_M"
+  }
+ ],
+ "repeats": 3,
+ "max_bg_cores": 2.5,
+ "quiet_max_wait_s": 60,
+ "quiet_retry_s": 15,
+ "throttle_temp_C": 95,
+ "power_lock": true
+}

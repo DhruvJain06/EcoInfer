@@ -1,0 +1,76 @@
+{
+ "_comment": "Stage 4a main study, small models (~5-6 h, run overnight).",
+ "llama_bench": "llama/llama-bench.exe",
+ "prefill_tokens": [
+  512
+ ],
+ "decode_tokens": [
+  128
+ ],
+ "core_sets": [
+  "P",
+  "P1T",
+  "E",
+  "PE",
+  "default"
+ ],
+ "threads": {
+  "P": [
+   4
+  ],
+  "P1T": [
+   2
+  ],
+  "E": [
+   4,
+   8
+  ],
+  "PE": [
+   12
+  ]
+ },
+ "default_threads": [
+  4,
+  12
+ ],
+ "bench_reps": "auto",
+ "min_test_time_s": 10,
+ "cooldown_s": 20,
+ "cooldown_temp_C": 60,
+ "cooldown_max_s": 180,
+ "idle_s": 10,
+ "sample_period_s": 0.25,
+ "seed": 2027,
+ "models": [
+  {
+   "name": "qwen3-0.6b",
+   "path": "models/qwen3-0.6b-Q4_K_M.gguf",
+   "params_b": 0.6,
+   "quant": "Q4_K_M"
+  },
+  {
+   "name": "llama3.2-1b",
+   "path": "models/llama3.2-1b-Q4_K_M.gguf",
+   "params_b": 1.2,
+   "quant": "Q4_K_M"
+  },
+  {
+   "name": "gemma3-1b",
+   "path": "models/gemma3-1b-Q4_K_M.gguf",
+   "params_b": 1.0,
+   "quant": "Q4_K_M"
+  },
+  {
+   "name": "qwen3-1.7b",
+   "path": "models/qwen3-1.7b-Q4_K_M.gguf",
+   "params_b": 1.7,
+   "quant": "Q4_K_M"
+  }
+ ],
+ "repeats": 5,
+ "max_bg_cores": 2.5,
+ "quiet_max_wait_s": 60,
+ "quiet_retry_s": 15,
+ "throttle_temp_C": 95,
+ "power_lock": true
+}

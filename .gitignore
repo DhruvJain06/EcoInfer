@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+analysis/*.json
+analysis/*_cases.csv
+figures/*.pdf
+toolkit/results/
+toolkit/models/
+toolkit/bin/
+*.gguf

@@ -1,0 +1,129 @@
+{
+ "_comment": "Model registry used by download_assets.py and the configs. hf_query = Hugging Face repository name to search for. Revision (v2.0): set newfam = two new model families for the generalisation test; set second = models for the second laptop. Set light = models for a laptop with 4 GB RAM.",
+ "pins": {
+  "llama_cpp_tag": "b12774",
+  "llama_cpp_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-win-cpu-x64.zip",
+  "lhm_tag": "v0.9.6",
+  "lhm_url": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/download/v0.9.6/LibreHardwareMonitor.zip"
+ },
+ "preferred_authors": [
+  "unsloth",
+  "bartowski",
+  "ggml-org",
+  "lmstudio-community",
+  "Qwen"
+ ],
+ "models": [
+  {
+   "name": "qwen3-0.6b",
+   "hf_query": "Qwen3-0.6B-GGUF",
+   "params_b": 0.6,
+   "sets": [
+    "pilot",
+    "main",
+    "second",
+    "light",
+    "hx"
+   ]
+  },
+  {
+   "name": "llama3.2-1b",
+   "hf_query": "Llama-3.2-1B-Instruct-GGUF",
+   "params_b": 1.2,
+   "sets": [
+    "pilot",
+    "main",
+    "quant"
+   ]
+  },
+  {
+   "name": "gemma3-1b",
+   "hf_query": "gemma-3-1b-it-GGUF",
+   "params_b": 1.0,
+   "sets": [
+    "main",
+    "second",
+    "light",
+    "hx"
+   ]
+  },
+  {
+   "name": "qwen3-1.7b",
+   "hf_query": "Qwen3-1.7B-GGUF",
+   "params_b": 1.7,
+   "sets": [
+    "main",
+    "quant",
+    "second",
+    "light",
+    "hx"
+   ]
+  },
+  {
+   "name": "llama3.2-3b",
+   "hf_query": "Llama-3.2-3B-Instruct-GGUF",
+   "params_b": 3.2,
+   "sets": [
+    "main",
+    "second",
+    "hx"
+   ]
+  },
+  {
+   "name": "qwen3-4b",
+   "hf_query": "Qwen3-4B-GGUF",
+   "params_b": 4.0,
+   "sets": [
+    "main",
+    "hx"
+   ]
+  },
+  {
+   "name": "gemma3-4b",
+   "hf_query": "gemma-3-4b-it-GGUF",
+   "params_b": 3.9,
+   "sets": [
+    "main"
+   ]
+  },
+  {
+   "name": "smollm2-1.7b",
+   "hf_query": "SmolLM2-1.7B-Instruct-GGUF",
+   "params_b": 1.7,
+   "sets": [
+    "newfam"
+   ],
+   "family": "SmolLM2"
+  },
+  {
+   "name": "phi3-mini",
+   "hf_query": "Phi-3-mini-4k-instruct-GGUF",
+   "params_b": 3.8,
+   "sets": [
+    "newfam"
+   ],
+   "family": "Phi-3"
+  }
+ ],
+ "quants": {
+  "pilot": [
+   "Q4_K_M"
+  ],
+  "main": [
+   "Q4_K_M"
+  ],
+  "quant": [
+   "Q5_K_M",
+   "Q8_0"
+  ],
+  "newfam": [
+   "Q4_K_M"
+  ],
+  "second": [
+   "Q4_K_M"
+  ],
+  "light": [
+   "Q4_K_M"
+  ]
+ }
+}

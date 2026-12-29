@@ -1,0 +1,52 @@
+{
+ "_comment": "Revision: complete requests on the SECOND laptop (~3 h).",
+ "llama_completion": "llama/llama-completion.exe",
+ "requests": [
+  {
+   "name": "chat",
+   "prompt_tokens": 256,
+   "gen_tokens": 256
+  },
+  {
+   "name": "code",
+   "prompt_tokens": 512,
+   "gen_tokens": 512
+  },
+  {
+   "name": "summarise",
+   "prompt_tokens": 1536,
+   "gen_tokens": 128
+  }
+ ],
+ "modes": [
+  "oob",
+  "os_all",
+  "pcores",
+  "phase"
+ ],
+ "models": [
+  {
+   "name": "qwen3-1.7b",
+   "path": "models/qwen3-1.7b-Q4_K_M.gguf",
+   "params_b": 1.7,
+   "quant": "Q4_K_M"
+  },
+  {
+   "name": "llama3.2-3b",
+   "path": "models/llama3.2-3b-Q4_K_M.gguf",
+   "params_b": 3.2,
+   "quant": "Q4_K_M"
+  }
+ ],
+ "repeats": 3,
+ "cooldown_s": 20,
+ "cooldown_temp_C": 60,
+ "cooldown_max_s": 180,
+ "idle_s": 10,
+ "sample_period_s": 0.25,
+ "seed": 2028,
+ "max_bg_cores": 2.5,
+ "quiet_max_wait_s": 60,
+ "quiet_retry_s": 15,
+ "power_lock": true
+}
