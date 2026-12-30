@@ -8,7 +8,8 @@ EcoInfer is a measurement toolkit, an open dataset and a phase-aware core-placem
 
 - The power lock cuts run-to-run variation in energy readings from **35.1% to 7.1%**.
 - On the Intel Core i5-1235U, running decode on the **four P-core threads** uses **15.9–37.8% less dynamic energy** and is **15.8–62.4% faster** than the llama.cpp default of 12 threads.
-- Prefill is fastest and most efficient on **all 12 threads**. Forcing P-cores for prefill costs 17.7% more energy.
+- On a second hybrid laptop (Intel Core i5-12450HX, 4 P-cores + 4 E-cores), decode on **all eight P-core threads** used **13.5% less total energy** and ran **8.8% faster** than the default.
+- Prefill is fastest and most efficient on **all 12 threads** on the i5-1235U. Forcing P-cores for prefill costs 17.7% more energy.
 - Switching core types between phases inside one llama.cpp request saves **up to 13.1%** of the energy of a complete request compared with the default.
 - A simple rule (P-cores for decode, all cores for prefill) matches the ML predictors for decode. GBDT helps mainly for prefill and for unseen model families.
 
@@ -23,7 +24,7 @@ EcoInfer is a measurement toolkit, an open dataset and a phase-aware core-placem
 
 ## Dataset
 
-The paper's 1,162 runs are the main study (658), the held-out families (84), complete requests (108) and the two single-core-type laptops (312). The two pilot files are extra and are used only for the reliability analysis. The two `amd_*` files (AMD Ryzen 5 3450U, 144 runs) were collected after the paper was written and will be added in the next version.
+The paper's 1,606 runs are the main study (658), the held-out families (84), complete requests (108), the second hybrid laptop (300) and the three single-core-type laptops (456). The two pilot files are extra and are used only for the reliability analysis.
 
 | File | Runs | Description |
 |---|---:|---|
@@ -38,8 +39,10 @@ The paper's 1,162 runs are the main study (658), the held-out families (84), com
 | `second_requests.csv` | 72 | Complete requests on Intel Core i3-8145U |
 | `light_bench.csv` | 72 | Placement sweep on Intel Core i3-2348M (single core type) |
 | `light_requests.csv` | 72 | Complete requests on Intel Core i3-2348M |
-| `amd_bench.csv` | 72 | Placement sweep on AMD Ryzen 5 3450U (not yet in the paper) |
-| `amd_requests.csv` | 72 | Complete requests on AMD Ryzen 5 3450U (not yet in the paper) |
+| `amd_bench.csv` | 72 | Placement sweep on AMD Ryzen 5 3450U (single core type) |
+| `amd_requests.csv` | 72 | Complete requests on AMD Ryzen 5 3450U |
+| `hx_bench.csv` | 210 | Placement sweep on Intel Core i5-12450HX (second hybrid laptop, 4 P-cores + 4 E-cores) |
+| `hx_requests.csv` | 90 | Complete requests on Intel Core i5-12450HX |
 
 ## Reproduce the paper's results
 
@@ -53,7 +56,8 @@ python a2_pred.py        # rule vs ML predictors, LOMO / LOFO regret (Table 6)
 python a3_tel.py         # temperature, clock and memory telemetry (Figure 10)
 python a4_bw.py          # weight-reading bandwidth (Figure 9b)
 python a5_switch.py      # phase-switching estimate from isolated phases
-python a6_revision.py    # complete requests, new families, single-core-type laptops (Tables 7-9)
+python a6_revision.py    # complete requests, new families, Intel single-core-type laptops (Tables 7, 10, 11)
+python a7_laptops45.py   # AMD Ryzen 5 3450U and second hybrid laptop i5-12450HX (Tables 8-11)
 python make_figures.py   # redraws all data figures into ../figures/
 ```
 
@@ -78,10 +82,6 @@ See `toolkit/START_HERE.md` and `toolkit/README_WINDOWS.md`. In short:
 4. Run `MAKE_RESULTS_BUNDLE.bat` to zip the results.
 
 The model files and llama.cpp binaries are downloaded on first use. They are not stored in this repository.
-
-## Citation
-
-If you use EcoInfer, please cite the paper (see `CITATION.cff`).
 
 ## Licence
 

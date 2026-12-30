@@ -15,8 +15,10 @@ One row is one measured run. Use only rows with `status == "ok"`.
 | `second_requests.csv` | 72 | Complete requests on Intel Core i3-8145U |
 | `light_bench.csv` | 72 | Placement sweep on Intel Core i3-2348M (single core type) |
 | `light_requests.csv` | 72 | Complete requests on Intel Core i3-2348M |
-| `amd_bench.csv` | 72 | Placement sweep on AMD Ryzen 5 3450U (single core type, 4 cores / 8 threads); collected after the paper was written |
-| `amd_requests.csv` | 72 | Complete requests on AMD Ryzen 5 3450U; collected after the paper was written |
+| `amd_bench.csv` | 72 | Placement sweep on AMD Ryzen 5 3450U (single core type, 4 cores / 8 threads) |
+| `amd_requests.csv` | 72 | Complete requests on AMD Ryzen 5 3450U |
+| `hx_bench.csv` | 210 | Placement sweep on Intel Core i5-12450HX (hybrid: 4 P-cores + 4 E-cores) |
+| `hx_requests.csv` | 90 | Complete requests on Intel Core i5-12450HX |
 
 ## Hardware
 
@@ -26,10 +28,11 @@ One row is one measured run. Use only rows with `status == "ok"`.
 | 2 | Intel Core i3-8145U (Whiskey Lake) | 2 cores, 4 threads | 8 GB | RAPL, measured |
 | 3 | Intel Core i3-2348M (Sandy Bridge) | 2 cores, 4 threads | 4 GB | RAPL, modelled by the chip |
 | 4 | AMD Ryzen 5 3450U (Zen+) | 4 cores, 8 threads | 8 GB (about 5.9 GB usable) | AMD package power sensor |
+| 5 | Intel Core i5-12450HX (Alder Lake, hybrid) | 4 P-cores (CPUs 0-7) + 4 E-cores (CPUs 8-11) | 16 GB | RAPL, measured |
 
 All runs: Windows 11, llama.cpp b12774, LibreHardwareMonitor 0.9.6, turbo boost off and processor state 100% (power lock), charger connected.
 
-## Benchmark files (main_A, main_B, quant, pilot, pilot_unlocked, newfam, second_bench, light_bench, amd_bench)
+## Benchmark files (main_A, main_B, quant, pilot, pilot_unlocked, newfam, second_bench, light_bench, amd_bench, hx_bench)
 
 | Column | Meaning |
 |---|---|
@@ -52,12 +55,12 @@ All runs: Windows 11, llama.cpp b12774, LibreHardwareMonitor 0.9.6, turbo boost 
 | throttled, on_ac, power_locked | thermal throttling flag, charger connected, power lock active |
 | reruns, backend, status | retries, sensor backend (`lhm`), run status |
 
-## Request files (requests, second_requests, light_requests, amd_requests)
+## Request files (requests, second_requests, light_requests, amd_requests, hx_requests)
 
 | Column | Meaning |
 |---|---|
 | request, prompt_tokens, gen_tokens | chat (256/256), code (512/512) or summarise (1536/128) |
-| mode | `default`, `pcores` (P-cores for both phases) or `phase` (EcoInfer: prefill on all cores, decode on P-cores) |
+| mode | `oob` (llama.cpp out of the box), `os_all` (OS default, all logical CPUs), `pcores` (P-cores for both phases; one thread per core on single-type CPUs), `phase` (EcoInfer: prefill on all cores, decode on P-cores) or `phase1t` (laptop 5 only: decode on one thread per P-core) |
 | prefill_set/threads, decode_set/threads | placement of each phase |
 | prefill_s, decode_s, request_s | phase and total durations |
 | energy_prefill_pkg_J, energy_decode_pkg_J | package energy split at the phase boundary |
